@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel do Mestre RPG v4.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<h1>Painel do Mestre RPG</h1>
+
+<nav>
+  <button onclick="showTab('players')">Jogadores</button>
+  <button onclick="showTab('boss')">Boss</button>
+  <button onclick="showTab('map')">Mapa</button>
+  <button onclick="showTab('tools')">Ferramentas</button>
+</nav>
+
+<!-- PLAYERS -->
+<section id="players" class="tab">
+  <h2>Personagem</h2>
+  <input id="pName" placeholder="Nome">
+  <input id="pClass" placeholder="Classe">
+  <select id="pRace"></select>
+
+  <h3>Atributos (37)</h3>
+  <div id="attributes"></div>
+
+  <h3>Ataques</h3>
+  <div id="attacks"></div>
+  <button onclick="addAttack()">+ Ataque</button>
+
+  <button onclick="savePlayer()">Salvar</button>
+  <div id="cards"></div>
+</section>
+
+<!-- BOSS -->
+<section id="boss" class="tab hidden">
+  <h2>Boss</h2>
+  <input id="bossName" placeholder="Nome">
+  <input id="bossMax" type="number" placeholder="Vida Máx">
+  <input id="bossCurrent" type="number" placeholder="Vida Atual">
+
+  <button onclick="saveBoss()">Salvar</button>
+
+  <div id="bossBar"><div id="bossLife"></div></div>
+
+  <h3>Ataques</h3>
+  <div id="bossAttacks"></div>
+  <button onclick="addBossAttack()">+ Ataque</button>
+
+  <h3>Dados</h3>
+  <div id="bossDice"></div>
+  <p id="bossDiceResult"></p>
+</section>
+
+<!-- MAP -->
+<section id="map" class="tab hidden">
+  <h2>Mapa</h2>
+  <input type="file" id="mapUpload">
+  <div id="mapContainer"></div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tab hidden">
+  <h2>Ferramentas</h2>
+  <textarea id="notes"></textarea>
+  <div id="diceGlobal"></div>
+  <p id="toolResult"></p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
